@@ -17,7 +17,10 @@ usable alone. Decided 2026-10-28.
 5. Something not foreseen goes under [Later](#later), not into the current
    task.
 
-The checkouts are in `~/Projects/Personal/`. Rolling out to the author's own
+The checkouts are in `~/Projects/Personal/`. On the machine they are
+developed on, the installed tools are links to these checkouts, so a change
+is live there as soon as it is made: move that machine's files for a tool in
+the same task. Rolling out to the author's own
 machines (task 14) needs their names and roles, which are kept out of this
 repository on purpose (it may go public).
 
@@ -52,10 +55,10 @@ repository on purpose (it may go public).
 | # | Task | Repo | Depends on | Status |
 | --- | --- | --- | --- | --- |
 | 1 | Push fleetdoctor to a private GitHub repo | fleetdoctor | | todo |
-| 2 | fleetdoctor tests pass with shellcheck installed | fleetdoctor | | todo |
-| 3 | shellcheck warnings in fleetdrop and git-whoami | fleetdrop, git-whoami | | todo |
+| 2 | fleetdoctor tests pass with shellcheck installed | fleetdoctor | | done 1438929 |
+| 3 | shellcheck warnings in fleetdrop and git-whoami | fleetdrop, git-whoami | | done 98848cc, a7264d1 |
 | 4 | This repo on GitHub, private until task 17 | fleet | | todo |
-| 5 | fleetdrop: shared hosts, `fleet/drop/` | fleetdrop | 4 | todo |
+| 5 | fleetdrop: shared hosts, `fleet/drop/` | fleetdrop | 4 | done 275e14d |
 | 6 | Fleetwatch: drop the `repo` setting and column | omarchy-fleetwatch | | todo |
 | 7 | Fleetwatch: shared hosts, `fleet/watch/`, TOML | omarchy-fleetwatch | 4, 6 | todo |
 | 8 | fleetlog: shared hosts, `fleet/log/`, TOML | git-fleetlog | 4 | todo |
