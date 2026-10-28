@@ -1,0 +1,233 @@
+# Plan: one Fleet
+
+The work to turn fleetwatch, git-fleetlog, fleetdrop and fleetdoctor into one
+family that shares a list of machines and a folder layout, while each stays
+usable alone. Decided 2026-10-28.
+
+## Picking up work in a new session
+
+1. Read this file, [HOSTS.md](HOSTS.md) and [CONVENTIONS.md](CONVENTIONS.md).
+2. **Status lives only in the table below.** Take the first `todo` whose
+   dependencies are `done`, unless the user names one. Set it to
+   `in progress` before starting.
+3. Each task names its repository. Work there, run its `./tests/run`, and
+   commit there in the repository's usual style.
+4. When a task is finished, set it to `done` here with the commit, and commit
+   this file.
+5. Something not foreseen goes under [Later](#later), not into the current
+   task.
+
+The checkouts are in `~/Projects/Personal/`. Rolling out to the author's own
+machines (task 14) needs their names and roles, which are kept out of this
+repository on purpose (it may go public).
+
+## Decisions
+
+- **One list of machines**, `~/.config/fleet/hosts`, in the format of
+  [HOSTS.md](HOSTS.md). The tools' own lists go: `~/.config/fleetwatch/hosts`,
+  `~/.config/git-fleetlog/hosts`, `~/.config/fleetdrop/hosts`, and the
+  machine list in fleetdoctor's config.
+- **One layout**: `~/.config/fleet/<word>/config.toml`, with cache and state
+  in `fleet/<word>/` under the XDG cache and state folders. Settings are TOML
+  in every tool.
+- **No compatibility code for the old paths.** The author is the only user,
+  so each tool switches to the new paths outright, and the rollout (task 14)
+  moves the files on each machine.
+- **Git repo state belongs to fleetlog.** Fleetwatch drops its `repo`
+  setting and column and sticks to machine health. fleetdoctor's repo check
+  goes to fleetlog when the two merge.
+- **Names**: `omarchy-fleetwatch` becomes `fleetwatch`, `git-fleetlog`
+  becomes `fleetlog` (with `git-fleetlog` kept as a link, so `git fleetlog`
+  works). Plugin ids stay as they are. git-whoami keeps its name and is not
+  a Fleet tool.
+- **fleetdoctor is kept for now, not merged yet.** It gets the new layout,
+  then two weeks of use on the real machines (task 15). Then: merge it into
+  fleetlog (`fleetlog drift`, `fleetlog fix`) if it found drift before the
+  author did, trim it if it mostly repeats fleetlog, or drop it.
+- **Shared format, not shared code.** Each tool keeps its own parser for the
+  hosts file. No tool depends on another being installed.
+
+## Status
+
+| # | Task | Repo | Depends on | Status |
+| --- | --- | --- | --- | --- |
+| 1 | Push fleetdoctor to a private GitHub repo | fleetdoctor | | todo |
+| 2 | fleetdoctor tests pass with shellcheck installed | fleetdoctor | | todo |
+| 3 | shellcheck warnings in fleetdrop and git-whoami | fleetdrop, git-whoami | | todo |
+| 4 | This repo on GitHub, private until task 17 | fleet | | todo |
+| 5 | fleetdrop: shared hosts, `fleet/drop/` | fleetdrop | 4 | todo |
+| 6 | Fleetwatch: drop the `repo` setting and column | omarchy-fleetwatch | | todo |
+| 7 | Fleetwatch: shared hosts, `fleet/watch/`, TOML | omarchy-fleetwatch | 4, 6 | todo |
+| 8 | fleetlog: shared hosts, `fleet/log/`, TOML | git-fleetlog | 4 | todo |
+| 9 | fleetdoctor: shared hosts as its machine list, `fleet/doctor/` | fleetdoctor | 1, 2, 4 | todo |
+| 10 | fleetdoctor spec: git state is fleetlog's, Fleetwatch section | fleetdoctor | 6, 9 | todo |
+| 11 | Rename the repositories | all | 5, 7, 8 | todo |
+| 12 | fleetlog: `fleetlog` command, `git-fleetlog` link | git-fleetlog | 8, 11 | todo |
+| 13 | "Part of Fleet" line, topics, CI for fleetlog | all | 11 | todo |
+| 14 | Roll out to the author's machines | dotfiles, all | 5, 7, 8, 9, 12 | todo |
+| 15 | fleetdoctor live run, two weeks of use, then decide | fleetdoctor | 9, 10, 14 | todo |
+| 16 | Merge fleetdoctor into fleetlog, if kept | fleetlog | 15 | todo |
+| 17 | Releases: Fleetwatch v0.1.0, this repo public | fleetwatch, fleet | 14 | todo |
+
+## Tasks
+
+### 1. Push fleetdoctor to a private GitHub repo
+
+It has 60 commits and exists on one laptop only.
+
+- Create `Frestina/fleetdoctor`, **private**, with `gh` as Frestina (see
+  `~/Projects/Personal/CLAUDE.md`). Push `main` over ssh (`github-personal`).
+
+Done when `git status -sb` shows `main...origin/main` and the repo is private.
+
+### 2. fleetdoctor tests pass with shellcheck installed
+
+`./tests/run` skipped shellcheck until it was installed, and now fails on
+false positives: SC2088 on deliberate literal `"~/"*` patterns, SC2209 on
+`state=file`, SC2218 on the `git` wrapper defined after
+`unset $(git rev-parse --local-env-vars)` (deliberately before it).
+
+- Silence them where they occur, with a one-line `# shellcheck disable=`
+  and the reason, or in a `.shellcheckrc` for SC2088 if it is everywhere.
+  Fix any warning that is real.
+
+Done when `./tests/run` passes.
+
+### 3. shellcheck warnings in fleetdrop and git-whoami
+
+SC2209 on `MODE=file` (fleetdrop) and `url_scheme=file` (git-whoami). Quote
+the value. Done when `shellcheck -S warning` is quiet on both scripts.
+
+### 4. This repo on GitHub, private until task 17
+
+Create `Frestina/fleet`, private, and push. Before it goes public, check that
+nothing here names the author's machines or other account.
+
+### 5. fleetdrop: shared hosts, `fleet/drop/`
+
+- Read `~/.config/fleet/hosts` as in HOSTS.md: `#` comments anywhere, extra
+  columns ignored, this machine by `uname -n` or its short form.
+- Create it when missing, with the header from HOSTS.md and this machine,
+  never replacing one (`noclobber`).
+- Settings in `~/.config/fleet/drop/config.toml`: `ssh_options = "..."` (a
+  quoted TOML string). Read just that key in bash.
+- README: setup steps, settings, uninstall, and drop "See also"'s symlink
+  advice (the list is shared now).
+
+Done when sending a clip to another machine works with only the new files.
+
+### 6. Fleetwatch: drop the `repo` setting and column
+
+Git repo state is fleetlog's. Remove the `repo` setting, its collection in
+the far-side script, the column in the table, the folded repo lines in the
+popup, `repo_vs_upstream`, their tests, and the repositories in the demo and
+`preview.png` (retake with `demo/run`). README: the settings table and "What
+it checks". Point to fleetlog in one line for those who want repo state.
+
+Done when `./tests/run` passes and the popup shows no repo lines.
+
+### 7. Fleetwatch: shared hosts, `fleet/watch/`, TOML
+
+- `HOSTS_FILE` is `fleet/hosts`, created as in HOSTS.md. `is_local` matches
+  the short hostname too.
+- Settings in `fleet/watch/config.toml`, read with `tomllib`;
+  `examples/config` becomes `examples/config.toml`, every line commented.
+- Cache in `~/.cache/fleet/watch/`, dismissed items in
+  `~/.local/state/fleet/watch/`. Honour the XDG variables.
+- `--uninstall` removes the `fleet/watch/` folders, and `fleet/hosts` only
+  when no other tool's folder is left in `~/.config/fleet/`, after asking.
+- QML: the Machines and Settings buttons open the new files.
+- Agent guides (`docs/AGENT_SETUP.md`, `AGENT_EXPLAIN.md`) and README: new
+  paths.
+
+Done when `./tests/run` passes and the widget works with only the new files.
+
+### 8. fleetlog: shared hosts, `fleet/log/`, TOML
+
+- Machines from `fleet/hosts`. Remove the Fleetwatch fallback and its own
+  hosts file. `[machines]` in its config adds machines only fleetlog reads;
+  `skip` leaves listed ones out, by label.
+- Settings in `fleet/log/config.toml`, read with `tomllib`, same sections as
+  now (`main`, `folders`, `machines`, `exclude`, `identity`).
+- Cache `~/.cache/fleet/log/`, weekly recap in `~/.local/state/fleet/log/`.
+- Uninstall, panel buttons, agent guides, README, SPEC.md: new paths.
+- Timers keep working: their units call the command by absolute path, so
+  check them after the change.
+
+Done when `./tests/run` passes and a recap reads every machine from the new
+files.
+
+### 9. fleetdoctor: shared hosts as its machine list, `fleet/doctor/`
+
+- The machines are `fleet/hosts`, by label. Remove the machine list from
+  `config.toml`. Per-machine rules keep using labels.
+- Remove ticket 010's check (its list against Fleetwatch's hosts) and the
+  hosts import in `init`. `init` creates `fleet/hosts` when missing, as
+  HOSTS.md says, and asks for no machine list.
+- Config in `fleet/doctor/config.toml`, results and state in
+  `~/.local/state/fleet/doctor/`, cache in `~/.cache/fleet/doctor/`.
+- Spec, tickets and README: new paths. The README says what it does now, not
+  "not built yet".
+
+Done when `./tests/run` passes.
+
+### 10. fleetdoctor spec: git state is fleetlog's
+
+The spec's Fleetwatch section has Fleetwatch showing git ahead/behind and
+fleetdoctor judging it. Rewrite it: Fleetwatch shows no git state;
+fleetlog shows where work was left; fleetdoctor's repo check is about the
+setup repo (dotfiles) only, until the merge. Ticket 022 (section in
+Fleetwatch's popup) becomes: findings in fleetlog's panel, after task 16.
+
+### 11. Rename the repositories
+
+- On GitHub: `omarchy-fleetwatch` to `fleetwatch`, `git-fleetlog` to
+  `fleetlog`. GitHub redirects the old names.
+- Local folders to `~/Projects/Personal/fleetwatch` and `.../fleetlog`; update
+  each `origin`. Check `~/.claude` project folders and any links into the old
+  paths (`~/.local/bin`, plugin links, systemd units).
+- READMEs, manifests' URLs, agent guides and specs: the new names.
+
+### 12. fleetlog: the `fleetlog` command
+
+`bin/fleetlog` is the command; `install.sh` links both `fleetlog` and
+`git-fleetlog`. Help text, README, timers' units and the panel use
+`fleetlog`.
+
+### 13. "Part of Fleet" line, topics, CI
+
+The README line from CONVENTIONS.md in fleetwatch, fleetlog and fleetdrop,
+the `fleet-tools` topic on each repository, and fleetlog gets Fleetwatch's
+`ci.yml` adapted (push it over ssh: the gh token has no `workflow` scope).
+
+### 14. Roll out to the author's machines
+
+On each machine: pull the renamed tools, move the old files to the new paths
+(`hosts` once, as a `fleet` stow package in the dotfiles), reinstall timers,
+`omarchy restart shell` where a plugin runs, delete the old folders, and
+check each tool runs. The machines, their roles and what runs where are in
+the assistant's memory, not here.
+
+### 15. fleetdoctor live run, then decide
+
+Ticket 023 in fleetdoctor, on the real machines, then two weeks of use.
+Decide with the spec's own test: did it show drift before the author found
+it by accident? Record the decision here.
+
+### 16. Merge fleetdoctor into fleetlog, if kept
+
+One package: `fleetlog drift`, `fleetlog fix`, one main/viewer setup, one
+set of timers and notifications, findings as a section in fleetlog's panel.
+Archive the fleetdoctor repo. Planned in detail after task 15.
+
+### 17. Releases
+
+Fleetwatch's acceptance record, preflight and v0.1.0 tag (its
+`docs/RELEASE.md`), then this repo goes public.
+
+## Later
+
+- git-whoami: a small test script for remote parsing and key matching. It
+  blocks every commit when it misfires.
+- A shared `ssh_options` in `~/.config/fleet/` if repeating it in each tool
+  gets annoying. Not before: every shared file is a promise to keep.
