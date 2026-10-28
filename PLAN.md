@@ -63,7 +63,7 @@ repository on purpose (it may go public).
 | 7 | Fleetwatch: shared hosts, `fleet/watch/`, TOML | omarchy-fleetwatch | 4, 6 | done 6e53579 |
 | 8 | fleetlog: shared hosts, `fleet/log/`, TOML | git-fleetlog | 4 | done fff31d5 |
 | 9 | fleetdoctor: shared hosts as its machine list, `fleet/doctor/` | fleetdoctor | 1, 2, 4 | done c05bd18 |
-| 10 | fleetdoctor spec: git state is fleetlog's, Fleetwatch section | fleetdoctor | 6, 9 | todo |
+| 10 | fleetdoctor spec: git state is fleetlog's, Fleetwatch section | fleetdoctor | 6, 9 | done b611d11 |
 | 11 | Rename the repositories | all | 5, 7, 8 | todo |
 | 12 | fleetlog: `fleetlog` command, `git-fleetlog` link | git-fleetlog | 8, 11 | todo |
 | 13 | "Part of Fleet" line, topics, CI for fleetlog | all | 11 | todo |
@@ -228,6 +228,9 @@ the author at the screen).
 ### 15. fleetdoctor live run, then decide
 
 Ticket 023 in fleetdoctor, on the real machines, then two weeks of use.
+023 waits for ticket 025: `notify = "auto"` still means "Fleetwatch's badge"
+where Fleetwatch is installed, a badge that will not be built, so such a
+viewer would get no notifications.
 Decide with the spec's own test: did it show drift before the author found
 it by accident? Record the decision here.
 
