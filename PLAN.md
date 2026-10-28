@@ -68,7 +68,7 @@ repository on purpose (it may go public).
 | 12 | fleetlog: `fleetlog` command, `git-fleetlog` link | fleetlog | 8, 11 | done e1ed22b |
 | 13 | "Part of Fleet" line, topics, CI for fleetlog | all | 11 | done 239213a, 151c9fe, bdcc589, a5ee19e |
 | 14 | Roll out to the author's machines | dotfiles, all | 5, 7, 8, 9, 12 | done 1d43463 (dotfiles), adbbbd8 |
-| 15 | fleetdoctor live run, two weeks of use, then decide | fleetdoctor | 9, 10, 14 | todo |
+| 15 | fleetdoctor live run, two weeks of use, then decide | fleetdoctor | 9, 10, 14 | in progress |
 | 16 | Merge fleetdoctor into fleetlog, if kept | fleetlog | 15 | todo |
 | 17 | Releases: Fleetwatch v0.1.0, this repo public | fleetwatch, fleet | 14 | todo |
 
@@ -244,7 +244,9 @@ the author at the screen).
 Ticket 023 in fleetdoctor, on the real machines, then two weeks of use.
 023 waits for ticket 025: `notify = "auto"` still means "Fleetwatch's badge"
 where Fleetwatch is installed, a badge that will not be built, so such a
-viewer would get no notifications.
+viewer would get no notifications. 025 is done (cf322bb). Next is 023's
+first part only: the README and the runbook, in throwaway homes, then stop
+and hand the runbook to the author before anything touches a real machine.
 Decide with the spec's own test: did it show drift before the author found
 it by accident? Record the decision here.
 
