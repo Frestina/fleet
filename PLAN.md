@@ -59,8 +59,8 @@ repository on purpose (it may go public).
 | 3 | shellcheck warnings in fleetdrop and git-whoami | fleetdrop, git-whoami | | done 98848cc, a7264d1 |
 | 4 | This repo on GitHub, private until task 17 | fleet | | todo |
 | 5 | fleetdrop: shared hosts, `fleet/drop/` | fleetdrop | 4 | done 275e14d |
-| 6 | Fleetwatch: drop the `repo` setting and column | omarchy-fleetwatch | | todo |
-| 7 | Fleetwatch: shared hosts, `fleet/watch/`, TOML | omarchy-fleetwatch | 4, 6 | todo |
+| 6 | Fleetwatch: drop the `repo` setting and column | omarchy-fleetwatch | | done 68dc4e0 |
+| 7 | Fleetwatch: shared hosts, `fleet/watch/`, TOML | omarchy-fleetwatch | 4, 6 | done 6e53579 |
 | 8 | fleetlog: shared hosts, `fleet/log/`, TOML | git-fleetlog | 4 | todo |
 | 9 | fleetdoctor: shared hosts as its machine list, `fleet/doctor/` | fleetdoctor | 1, 2, 4 | todo |
 | 10 | fleetdoctor spec: git state is fleetlog's, Fleetwatch section | fleetdoctor | 6, 9 | todo |
@@ -210,6 +210,15 @@ On each machine: pull the renamed tools, move the old files to the new paths
 `omarchy restart shell` where a plugin runs, delete the old folders, and
 check each tool runs. The machines, their roles and what runs where are in
 the assistant's memory, not here.
+
+Stow the `fleet` package with `stow --no-folding fleet`. Without it, stow
+links the whole `~/.config/fleet` folder into the dotfiles when it does not
+exist yet, and every tool's own `fleet/<word>/` folder would then be written
+into the dotfiles repository.
+
+Fleetwatch's `preview.png` still shows the repo lines removed in task 6.
+Retake it with `demo/run` (it needs the popup's screen region, so do it with
+the author at the screen).
 
 ### 15. fleetdoctor live run, then decide
 
