@@ -54,10 +54,10 @@ repository on purpose (it may go public).
 
 | # | Task | Repo | Depends on | Status |
 | --- | --- | --- | --- | --- |
-| 1 | Push fleetdoctor to a private GitHub repo | fleetdoctor | | todo |
+| 1 | Push fleetdoctor to a private GitHub repo | fleetdoctor | | done |
 | 2 | fleetdoctor tests pass with shellcheck installed | fleetdoctor | | done 1438929 |
 | 3 | shellcheck warnings in fleetdrop and git-whoami | fleetdrop, git-whoami | | done 98848cc, a7264d1 |
-| 4 | This repo on GitHub, private until task 17 | fleet | | todo |
+| 4 | This repo on GitHub, private until task 17 | fleet | | done |
 | 5 | fleetdrop: shared hosts, `fleet/drop/` | fleetdrop | 4 | done 275e14d |
 | 6 | Fleetwatch: drop the `repo` setting and column | omarchy-fleetwatch | | done 68dc4e0 |
 | 7 | Fleetwatch: shared hosts, `fleet/watch/`, TOML | omarchy-fleetwatch | 4, 6 | done 6e53579 |
