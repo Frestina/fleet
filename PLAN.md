@@ -67,7 +67,7 @@ repository on purpose (it may go public).
 | 11 | Rename the repositories | all | 5, 7, 8 | done 3f273ef, d81209a, f00cde8, 526b8be |
 | 12 | fleetlog: `fleetlog` command, `git-fleetlog` link | fleetlog | 8, 11 | done e1ed22b |
 | 13 | "Part of Fleet" line, topics, CI for fleetlog | all | 11 | done 239213a, 151c9fe, bdcc589, a5ee19e |
-| 14 | Roll out to the author's machines | dotfiles, all | 5, 7, 8, 9, 12 | todo |
+| 14 | Roll out to the author's machines | dotfiles, all | 5, 7, 8, 9, 12 | done 1d43463 (dotfiles), adbbbd8 |
 | 15 | fleetdoctor live run, two weeks of use, then decide | fleetdoctor | 9, 10, 14 | todo |
 | 16 | Merge fleetdoctor into fleetlog, if kept | fleetlog | 15 | todo |
 | 17 | Releases: Fleetwatch v0.1.0, this repo public | fleetwatch, fleet | 14 | todo |
