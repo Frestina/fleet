@@ -61,7 +61,7 @@ repository on purpose (it may go public).
 | 5 | fleetdrop: shared hosts, `fleet/drop/` | fleetdrop | 4 | done 275e14d |
 | 6 | Fleetwatch: drop the `repo` setting and column | omarchy-fleetwatch | | done 68dc4e0 |
 | 7 | Fleetwatch: shared hosts, `fleet/watch/`, TOML | omarchy-fleetwatch | 4, 6 | done 6e53579 |
-| 8 | fleetlog: shared hosts, `fleet/log/`, TOML | git-fleetlog | 4 | todo |
+| 8 | fleetlog: shared hosts, `fleet/log/`, TOML | git-fleetlog | 4 | done fff31d5 |
 | 9 | fleetdoctor: shared hosts as its machine list, `fleet/doctor/` | fleetdoctor | 1, 2, 4 | todo |
 | 10 | fleetdoctor spec: git state is fleetlog's, Fleetwatch section | fleetdoctor | 6, 9 | todo |
 | 11 | Rename the repositories | all | 5, 7, 8 | todo |
@@ -215,6 +215,11 @@ Stow the `fleet` package with `stow --no-folding fleet`. Without it, stow
 links the whole `~/.config/fleet` folder into the dotfiles when it does not
 exist yet, and every tool's own `fleet/<word>/` folder would then be written
 into the dotfiles repository.
+
+fleetlog's viewers fetch the weekly recap from
+`~/.local/state/fleet/log/` on the main machine since task 8, so `latest`
+and the weekly notification fail on an updated viewer until the main
+machine's state is moved too. Do the main machine first.
 
 Fleetwatch's `preview.png` still shows the repo lines removed in task 6.
 Retake it with `demo/run` (it needs the popup's screen region, so do it with
