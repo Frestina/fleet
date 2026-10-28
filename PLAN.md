@@ -65,7 +65,7 @@ repository on purpose (it may go public).
 | 9 | fleetdoctor: shared hosts as its machine list, `fleet/doctor/` | fleetdoctor | 1, 2, 4 | done c05bd18 |
 | 10 | fleetdoctor spec: git state is fleetlog's, Fleetwatch section | fleetdoctor | 6, 9 | done b611d11 |
 | 11 | Rename the repositories | all | 5, 7, 8 | done 3f273ef, d81209a, f00cde8, 526b8be |
-| 12 | fleetlog: `fleetlog` command, `git-fleetlog` link | fleetlog | 8, 11 | todo |
+| 12 | fleetlog: `fleetlog` command, `git-fleetlog` link | fleetlog | 8, 11 | done e1ed22b |
 | 13 | "Part of Fleet" line, topics, CI for fleetlog | all | 11 | todo |
 | 14 | Roll out to the author's machines | dotfiles, all | 5, 7, 8, 9, 12 | todo |
 | 15 | fleetdoctor live run, two weeks of use, then decide | fleetdoctor | 9, 10, 14 | todo |
@@ -218,6 +218,12 @@ before reinstalling timers (their units name the checkout's path). A plugin
 installed from GitHub keeps working through GitHub's redirect, but reinstall
 it from the new URL. The dotfiles still name the old paths and URLs (the
 README's plugin table, a comment in `bindings.lua`).
+
+Since task 12 fleetlog's timers are `fleetlog-weekly`, `-retry` and
+`-notify`, and the new code does not know the old `git-fleetlog-*` units.
+On each machine, run `git-fleetlog timers remove` **before** pulling, then
+after the pull `install.sh` (it links `fleetlog` and `git-fleetlog`) and
+`fleetlog timers install main|viewer`.
 
 Stow the `fleet` package with `stow --no-folding fleet`. Without it, stow
 links the whole `~/.config/fleet` folder into the dotfiles when it does not
