@@ -244,11 +244,11 @@ the author at the screen).
 Ticket 023 in fleetdoctor, on the real machines, then two weeks of use.
 023 waits for ticket 025: `notify = "auto"` still means "Fleetwatch's badge"
 where Fleetwatch is installed, a badge that will not be built, so such a
-viewer would get no notifications. 025 is done (cf322bb). 023's first
-part is done and reviewed (fdf7af1, ca793a5): the README, and the runbook
-in fleetdoctor's `docs/ACCEPTANCE.md`, rehearsed in throwaway homes. Next:
-the author reads the runbook, then the live run, step by step with the
-author there; nothing is installed on a real machine before that.
+viewer would get no notifications. 025 is done (cf322bb). 023 is done
+(372dacd): the README, and the live run on 2026-10-30, every scenario
+passing, recorded in fleetdoctor's `docs/ACCEPTANCE.md`. It found two bugs,
+fleetdoctor tickets 026 and 027. Fleet doctor now runs on the author's
+machines with its timers; the two weeks of use end on 2026-11-13.
 Decide with the spec's own test: did it show drift before the author found
 it by accident? Record the decision here.
 
