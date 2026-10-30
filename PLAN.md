@@ -263,6 +263,13 @@ Archive the fleetdoctor repo. Planned in detail after task 15.
 Fleetwatch's acceptance record, preflight and v0.1.0 tag (its
 `docs/RELEASE.md`), then this repo goes public.
 
+Fleetwatch 608b57d went in for this release: a warning for a full runtime
+dir, `?` and "couldn't check" for a check that could not run, and an error for
+a report cut off partway. The acceptance record has to cover them. The popup
+was checked with fictional machines on 2026-10-30, the broom included; a real
+machine filling up has only been seen in the terminal. The other health checks
+are the kindling idea Fleetwatch features, after the tag.
+
 ## Later
 
 - git-whoami: a small test script for remote parsing and key matching. It
