@@ -276,6 +276,13 @@ was checked with fictional machines on 2026-10-30, the broom included; a real
 machine filling up has only been seen in the terminal. The other health checks
 are the kindling idea Fleetwatch features, after the tag.
 
+Fleetwatch 15b17e0 went in as well: a machine's pending updates in the popup,
+behind an arrow on its stats line, with `fleetwatch --updates` for the full
+list and an agent button that asks whether to update now. The acceptance record
+has to cover it too. The author used all of it on the real machines on
+2026-11-01, with pacman, yay and apt. `preview.png` doesn't show the arrow yet:
+retake it with `demo/run` before the tag.
+
 ## Later
 
 - git-whoami: a small test script for remote parsing and key matching. It
