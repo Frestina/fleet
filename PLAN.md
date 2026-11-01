@@ -252,6 +252,12 @@ machines with its timers; the two weeks of use end on 2026-11-13.
 Decide with the spec's own test: did it show drift before the author found
 it by accident? Record the decision here.
 
+Decide at the same time whether fleetdoctor needs a setting for which machines
+show notifications. Since ticket 031 news goes out once on every viewer, with
+no setting, and the author is trying that until 2026-11-13. Leaving the
+notification timer off a machine already keeps news off it, so a setting would
+have to add something to that.
+
 ### 16. Merge fleetdoctor into fleetlog, if kept
 
 One package: `fleetlog drift`, `fleetlog fix`, one main/viewer setup, one
