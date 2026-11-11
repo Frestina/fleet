@@ -70,7 +70,7 @@ repository on purpose (it may go public).
 | 12 | fleetlog: `fleetlog` command, `git-fleetlog` link | fleetlog | 8, 11 | done e1ed22b |
 | 13 | "Part of Fleet" line, topics, CI for fleetlog | all | 11 | done 239213a, 151c9fe, bdcc589, a5ee19e |
 | 14 | Roll out to the author's machines | dotfiles, all | 5, 7, 8, 9, 12 | done 1d43463 (dotfiles), adbbbd8 |
-| 15 | fleetdoctor live run, two weeks of use, then decide | fleetdoctor | 9, 10, 14 | in progress |
+| 15 | fleetdoctor live run, two weeks of use, then decide | fleetdoctor | 9, 10, 14 | done 372dacd, 58cf5cf |
 | 16 | Trim fleetdoctor: where work was left is a setting | fleetdoctor | 15 | todo |
 | 17 | Releases: Fleetwatch v0.1.0, this repo public | fleetwatch, fleet | 14 | todo |
 
@@ -270,8 +270,9 @@ unpushed work, is what fleetlog already shows, so it becomes a setting
 changes a repo, and still needs the panel design (fleetdoctor's backlog);
 the evidence did not ask for that.
 
-Still to decide here by 2026-11-13: the notification setting below. The
-noise did not bother the author.
+**Notifications, decided 2026-11-11: no setting.** News once on every
+viewer with the notification timer did not bother the author, and leaving
+the timer off a machine already keeps news off it.
 
 Decide at the same time whether fleetdoctor needs a setting for which machines
 show notifications. Since ticket 031 news goes out once on every viewer, with
