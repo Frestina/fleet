@@ -37,16 +37,18 @@ repository on purpose (it may go public).
   so each tool switches to the new paths outright, and the rollout (task 14)
   moves the files on each machine.
 - **Git repo state belongs to fleetlog.** Fleetwatch drops its `repo`
-  setting and column and sticks to machine health. fleetdoctor's repo check
-  goes to fleetlog when the two merge.
+  setting and column and sticks to machine health. fleetlog shows where
+  work was left; fleetdoctor's repo check sticks to the dotfiles being out
+  of step (task 16).
 - **Names**: `omarchy-fleetwatch` becomes `fleetwatch`, `git-fleetlog`
   becomes `fleetlog` (with `git-fleetlog` kept as a link, so `git fleetlog`
   works). Plugin ids stay as they are. git-whoami keeps its name and is not
   a Fleet tool.
-- **fleetdoctor is kept for now, not merged yet.** It gets the new layout,
-  then two weeks of use on the real machines (task 15). Then: merge it into
-  fleetlog (`fleetlog drift`, `fleetlog fix`) if it found drift before the
-  author did, trim it if it mostly repeats fleetlog, or drop it.
+- **fleetdoctor stays its own tool, trimmed, not merged into fleetlog.**
+  Decided 2026-11-11 after the trial (task 15): it found drift before the
+  author did, so it stays, but the repo findings that repeat fleetlog become
+  a setting (task 16). fleetlog stays read-only. A merge (`fleetlog drift`,
+  `fleetlog fix`) can be looked at again later; it is not planned.
 - **Shared format, not shared code.** Each tool keeps its own parser for the
   hosts file. No tool depends on another being installed.
 
@@ -69,7 +71,7 @@ repository on purpose (it may go public).
 | 13 | "Part of Fleet" line, topics, CI for fleetlog | all | 11 | done 239213a, 151c9fe, bdcc589, a5ee19e |
 | 14 | Roll out to the author's machines | dotfiles, all | 5, 7, 8, 9, 12 | done 1d43463 (dotfiles), adbbbd8 |
 | 15 | fleetdoctor live run, two weeks of use, then decide | fleetdoctor | 9, 10, 14 | in progress |
-| 16 | Merge fleetdoctor into fleetlog, if kept | fleetlog | 15 | todo |
+| 16 | Trim fleetdoctor: where work was left is a setting | fleetdoctor | 15 | todo |
 | 17 | Releases: Fleetwatch v0.1.0, this repo public | fleetwatch, fleet | 14 | todo |
 
 ## Tasks
@@ -252,17 +254,54 @@ machines with its timers; the two weeks of use end on 2026-11-13.
 Decide with the spec's own test: did it show drift before the author found
 it by accident? Record the decision here.
 
+**Decided 2026-11-11: keep it, trim it, don't merge.** It passed the test:
+broken links in `~/.local/bin` on two machines (old Python versions, and a
+tool removed by hand) were news to the author when fleetdoctor reported
+them. "Behind another machine" from a commit the main machine's clone
+lacked (ticket 030) fired on a real event, a day before fleetlog could say
+the same, though that one was set up on purpose. Unreachable runs from a
+viewer that was offline stayed silent (029). The noise came from two
+deliberate changes: a machine reinstalled, and the dotfiles restructured,
+which left the config's `only` rules describing the old layout. And
+uncommitted dotfiles were news again at every edit, since that finding's
+fingerprint is a hash of the changes. That last part, uncommitted and
+unpushed work, is what fleetlog already shows, so it becomes a setting
+(task 16). A merge would triple fleetlog, end its rule that it never
+changes a repo, and still needs the panel design (fleetdoctor's backlog);
+the evidence did not ask for that.
+
+Still to decide here by 2026-11-13: the notification setting below. The
+noise did not bother the author.
+
 Decide at the same time whether fleetdoctor needs a setting for which machines
 show notifications. Since ticket 031 news goes out once on every viewer, with
 no setting, and the author is trying that until 2026-11-13. Leaving the
 notification timer off a machine already keeps news off it, so a setting would
 have to add something to that.
 
-### 16. Merge fleetdoctor into fleetlog, if kept
+### 16. Trim fleetdoctor: where work was left is a setting
 
-One package: `fleetlog drift`, `fleetlog fix`, one main/viewer setup, one
-set of timers and notifications, findings as a section in fleetlog's panel.
-Archive the fleetdoctor repo. Planned in detail after task 15.
+fleetdoctor keeps its repo check for the dotfiles. Behind, diverged,
+detached or no upstream is the setup out of step, and it stays, with
+`git.pull-ff`: fleetlog shows "behind" too, but weekly and with no fix.
+Uncommitted changes and unpushed commits are where work was left, which
+fleetlog shows. They become a setting on a `[[repo]]` rule that turns them
+off and leaves the rest of the check on. It is on by default, so nothing
+changes until the author turns it off. Removing the `[[repo]]` rule still
+turns off the whole check.
+
+In the fleetdoctor repo, as tickets with its reviewer:
+
+- The setting: spec (Config, Built-in checks), `init`'s proposed config,
+  tests, README.
+- The spec's Fleet tools and Notifications sections stop saying it merges
+  into fleetlog: no `fleetlog drift`, no panel section, and `notify =
+  "auto"` and `badge` lose "until the merge".
+- The backlog items that waited on the merge: the panel question goes,
+  and `fleetdoctor uninstall` (Fleet's conventions) becomes a ticket.
+
+On the author's machines, after the tickets: the config's `only` rules
+follow the restructured dotfiles, shown as a diff before it is written.
 
 ### 17. Releases
 
