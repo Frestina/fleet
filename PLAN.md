@@ -71,7 +71,7 @@ repository on purpose (it may go public).
 | 13 | "Part of Fleet" line, topics, CI for fleetlog | all | 11 | done 239213a, 151c9fe, bdcc589, a5ee19e |
 | 14 | Roll out to the author's machines | dotfiles, all | 5, 7, 8, 9, 12 | done 1d43463 (dotfiles), adbbbd8 |
 | 15 | fleetdoctor live run, two weeks of use, then decide | fleetdoctor | 9, 10, 14 | done 372dacd, 58cf5cf |
-| 16 | Trim fleetdoctor: where work was left is a setting | fleetdoctor | 15 | todo |
+| 16 | Trim fleetdoctor: where work was left is a setting | fleetdoctor | 15 | done 88f7751, ff27565 |
 | 17 | Releases: Fleetwatch v0.1.0, this repo public | fleetwatch, fleet | 14 | todo |
 
 ## Tasks
@@ -304,6 +304,13 @@ In the fleetdoctor repo, as tickets with its reviewer:
 On the author's machines, after the tickets: the config's `only` rules
 follow the restructured dotfiles, shown as a diff before it is written.
 
+Done 2026-11-11. fleetdoctor ticket 033 (88f7751) is the setting,
+`local_work` on a `[[repo]]` rule, on by default, in the spec, `init`, tests
+and README. The spec's Rejected section now holds the merge into fleetlog,
+and nothing says "until the merge". Ticket 034 (ff27565) is `fleetdoctor
+uninstall`. The same day the main machine's `only` rules were rewritten to
+follow the dotfiles, with a backup of the old config beside it.
+
 ### 17. Releases
 
 Fleetwatch's acceptance record, preflight and v0.1.0 tag (its
@@ -331,5 +338,9 @@ retake it with `demo/run` before the tag.
   run 3.14, which evaluates annotations lazily, and fleetlog's first CI run
   (3.12) found tests that only loaded on 3.14 (bdcc589). fleetdoctor has no
   CI at all. A 3.11 job, or CI for fleetdoctor, would catch the next one.
+- fleetdoctor's tests fail where `python3` is a mise shim: the tests give
+  child processes their own `HOME`, and the shim then refuses the user's
+  mise config as untrusted. They pass with the system Python first on
+  `PATH`.
 - A shared `ssh_options` in `~/.config/fleet/` if repeating it in each tool
   gets annoying. Not before: every shared file is a promise to keep.
