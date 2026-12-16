@@ -49,6 +49,11 @@ repository on purpose (it may go public).
   author did, so it stays, but the repo findings that repeat fleetlog become
   a setting (task 16). fleetlog stays read-only. A merge (`fleetlog drift`,
   `fleetlog fix`) can be looked at again later; it is not planned.
+- **No marketplace listings for now.** Decided 2026-12-16: the tools are
+  released as tagged versions on GitHub and installed from there. The
+  Omarchy marketplace's review rejects agent instruction files in an
+  installable plugin, and the author wants to keep the agent buttons and
+  their guides as they are.
 - **Shared format, not shared code.** Each tool keeps its own parser for the
   hosts file. No tool depends on another being installed.
 
@@ -72,7 +77,7 @@ repository on purpose (it may go public).
 | 14 | Roll out to the author's machines | dotfiles, all | 5, 7, 8, 9, 12 | done 1d43463 (dotfiles), adbbbd8 |
 | 15 | fleetdoctor live run, two weeks of use, then decide | fleetdoctor | 9, 10, 14 | done 372dacd, 58cf5cf |
 | 16 | Trim fleetdoctor: where work was left is a setting | fleetdoctor | 15 | done 88f7751, ff27565 |
-| 17 | Releases: Fleetwatch v0.1.0, this repo public | fleetwatch, fleet | 14 | todo |
+| 17 | Releases: Fleetwatch v0.1.0, this repo public | fleetwatch, fleet | 14 | done db742e6 |
 
 ## Tasks
 
@@ -330,6 +335,14 @@ has to cover it too. The author used all of it on the real machines on
 2026-11-01, with pacman, yay and apt. `preview.png` doesn't show the arrow yet:
 retake it with `demo/run` before the tag.
 
+Done on 2026-12-16 for Fleetwatch: `preview.png` retaken with the arrow
+(e11606d), the acceptance record (db742e6, on e11606d) and a README line
+that a vertical bar shows no count. Tag `v0.1.0` is pushed, CI passed, and
+the release workflow made a draft release with the source archive and notes.
+The release was published the same day, and this repo made public after a
+check of its files, history and authors for the author's machines and
+accounts.
+
 ## Later
 
 - git-whoami: a small test script for remote parsing and key matching. It
@@ -339,8 +352,12 @@ retake it with `demo/run` before the tag.
   (3.12) found tests that only loaded on 3.14 (bdcc589). fleetdoctor has no
   CI at all. A 3.11 job, or CI for fleetdoctor, would catch the next one.
 - fleetdoctor's tests fail where `python3` is a mise shim: the tests give
-  child processes their own `HOME`, and the shim then refuses the user's
-  mise config as untrusted. They pass with the system Python first on
+  child processes their own `HOME` or XDG folders, and the shim then refuses
+  the user's mise config as untrusted. Fleetwatch run that way fails the
+  same. They pass with the system Python first on
   `PATH`.
+- Fleetwatch on a vertical bar: a warning shows only in the tooltip, since
+  there is no room for the count and the icon turns urgent only for a
+  problem. A warning colour on the icon would show it.
 - A shared `ssh_options` in `~/.config/fleet/` if repeating it in each tool
   gets annoying. Not before: every shared file is a promise to keep.
