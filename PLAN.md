@@ -351,11 +351,6 @@ accounts.
   run 3.14, which evaluates annotations lazily, and fleetlog's first CI run
   (3.12) found tests that only loaded on 3.14 (bdcc589). fleetdoctor has no
   CI at all. A 3.11 job, or CI for fleetdoctor, would catch the next one.
-- fleetdoctor's tests fail where `python3` is a mise shim: the tests give
-  child processes their own `HOME` or XDG folders, and the shim then refuses
-  the user's mise config as untrusted. Fleetwatch run that way fails the
-  same. They pass with the system Python first on
-  `PATH`.
 - Fleetwatch on a vertical bar: a warning shows only in the tooltip, since
   there is no room for the count and the icon turns urgent only for a
   problem. A warning colour on the icon would show it.
